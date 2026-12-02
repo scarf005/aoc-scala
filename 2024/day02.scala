@@ -18,7 +18,7 @@ def part2(xss: Seq[Seq[Int]]): Int =
 
 @main def main() =
   val input =
-    readInput(this).getLines.map(_.split(" ").map(_.toInt).toVector).toVector
+    readInput().getLines().map(_.split(" ").map(_.toInt).toVector).toVector
 
   println(part1(input))
   println(part2(input))

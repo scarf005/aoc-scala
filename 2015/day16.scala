@@ -52,7 +52,7 @@ def part2(xs: Iterable[Aunt]) =
   xs.find(_.matchRange(known)).get.id
 
 @main def main() =
-  val input = readInput(this).getLines
+  val input = readInput().getLines()
     .map(_.trim)
     .flatMap(aunt.parseAll)
     .toSeq

@@ -48,7 +48,7 @@ def part2(input: String): Int =
   garden.regions.sumBy { xs => xs.sumBy(garden.corners) * xs.size }
 
 @main def main() =
-  val input = readInput(this).mkString
+  val input = readInput().mkString
 
   println(part1(input))
   println(part2(input))

@@ -68,7 +68,7 @@ def solve(wires: Map[Wire, Expr], name: Wire) =
 
 @main def main() =
   val input =
-    readInput(this).getLines.toVector.pipe(Parser.parseToMap)
+    readInput().getLines().toVector.pipe(Parser.parseToMap)
 
   val a = solve(input, "a")
   println(s"a = $a")

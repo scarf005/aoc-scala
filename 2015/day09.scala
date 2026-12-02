@@ -15,7 +15,7 @@ yield Set(from, to) -> score
 
 @main def main() =
   val input =
-    readInput(this).getLines
+    readInput().getLines()
       .map(_.trim) // input lines have trailing whitespaces
       .flatMap(path.parseAll)
       .toVector

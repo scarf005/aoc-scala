@@ -31,7 +31,7 @@ def part1 = solve(n = 5)
 def part2 = solve(n = 6)
 
 @main def main() =
-  val input = readInput(this).mkString.trim
+  val input = readInput().mkString.trim
 
   println(part1(input))
   println(part2(input))

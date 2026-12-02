@@ -78,7 +78,7 @@ def parse(input: String): Vector[(Code, Int)] = input
   .toVector
 
 @main def main() =
-  val input = readInput(this).mkString.trim
+  val input = readInput().mkString.trim
   val c = Computer.parse(input)
   println(c.pretty)
   val res = c.run

@@ -19,7 +19,7 @@ type Stones = Map[Long, Long]
     steps(nextM, n - 1)
 
 @main def main() =
-  val input = readInput(this).mkString.trim.split(" ").map(_.toLong).toList
+  val input = readInput().mkString.trim.split(" ").map(_.toLong).toList
   val stones = input.frequenciesL
 
   val part1 = steps(stones, 25)

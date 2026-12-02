@@ -14,7 +14,7 @@ case class Towel(val designs: Set[String]):
     go(towel)
 
 @main def main =
-  val input = fromFile(".cache/2024/19.txt").getLines
+  val input = fromFile(".cache/2024/19.txt").getLines()
   val (towel, cases) = input.splitAt(2) |> ((a, b) =>
     (a.mkString.split(",").map(_.trim).toSet |> Towel.apply, b.toVector)
   )

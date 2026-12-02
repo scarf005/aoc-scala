@@ -27,7 +27,7 @@ def part1(y: Long)(x: Long) = List(x + y, x * y)
 def part2(y: Long)(x: Long) = List(x + y, x * y, x || y)
 
 @main def main() =
-  val input = readInput(this).mkString |> parse
+  val input = readInput().mkString |> parse
 
   println(solve(input, part1))
   println(solve(input, part2))

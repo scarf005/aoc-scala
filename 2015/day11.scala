@@ -25,7 +25,7 @@ def solution(s: String): String =
   it.find { x => secure(x.mkString) }.get.mkString
 
 @main def main() =
-  val input = readInput(this).mkString.trim
+  val input = readInput().mkString.trim
 
   val part1 = solution(input)
   println(part1)

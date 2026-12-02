@@ -75,7 +75,7 @@ extension (g: GameOfLifeGrid)
     nextGrid
 
 def solution(grid: GameOfLifeGrid, f: GameOfLifeGrid => GameOfLifeGrid) =
-  Iterator.iterate(grid)(f).drop(100).next.raw.count(_ == Cell.On)
+  Iterator.iterate(grid)(f).drop(100).next().raw.count(_ == Cell.On)
 
 def part1(grid: GameOfLifeGrid) =
   solution(grid, _.part1Next)
@@ -84,7 +84,7 @@ def part2(grid: GameOfLifeGrid) =
   solution(grid, _.part2Next)
 
 @main def main() =
-  val raw = readInput(this).mkString
+  val raw = readInput().mkString
 
   println(part1(GameOfLifeGrid.of(raw)))
   println(part2(GameOfLifeGrid.of(raw)))

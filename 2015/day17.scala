@@ -49,7 +49,7 @@ def part2(target: Int, containers: Seq[Int])(using logger: Logger) =
     .getOrElse(throw new Exception("no match found"))
 
 @main def main() =
-  val containers = readInput(this).getLines.map(_.toInt).toSeq
+  val containers = readInput().getLines().map(_.toInt).toSeq
   val target = 150
 
   println(part1(target, containers))

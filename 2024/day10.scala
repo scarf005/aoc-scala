@@ -10,7 +10,7 @@ case class Context(grid: Grid[Int]):
         .withFilter(y => grid.size(y) && grid(y) == grid(x) + 1)
         .flatMap(next)
 
-  lazy val trails = grid.filter(_ == 0).map(next)
+  lazy val trails = grid.where(_ == 0).map(next)
   lazy val part1 = trails.sumBy(_.toSet.size)
   lazy val part2 = trails.sumBy(_.size)
 
@@ -19,7 +19,7 @@ case class Context(grid: Grid[Int]):
     .mkString("\n")
 
 @main def main() =
-  val input = readInput(this).mkString
+  val input = readInput().mkString
   val ctx = Context(Grid(input).map(_.asDigit))
 
   println(ctx)

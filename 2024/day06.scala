@@ -46,4 +46,4 @@ def solve(input: String) =
   val loops = visited.toArray.par.map { p => ctx(walls + p).loops.toInt }.sum
   visited.size -> loops
 
-@main def main() = readInput(this).mkString |> solve |> println
+@main def main() = readInput().mkString |> solve |> println

@@ -12,7 +12,7 @@ def part2(xs: Vector[Int], ys: Vector[Int]) =
     .sumBy { case (k, (a, b)) => k * a * b }
 
 @main def main() =
-  val (lefts, rights) = readInput(this).getLines.toVector.flatMap(parse).unzip
+  val (lefts, rights) = readInput().getLines().toVector.flatMap(parse).unzip
 
   println(part1(lefts, rights))
   println(part2(lefts, rights))

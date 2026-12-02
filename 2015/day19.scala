@@ -37,7 +37,7 @@ def part2(molecule: String, reqs: Replacements) =
   LazyList.iterate(Vector(molecule))(step).takeWhile(!_.contains("e")).size
 
 @main def main() =
-  val input = readInput(this).getLines.toVector
+  val input = readInput().getLines().toVector
 
   val molecule = input.last
   val reqs = input

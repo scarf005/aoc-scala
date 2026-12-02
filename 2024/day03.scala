@@ -21,7 +21,7 @@ def part2(text: String): Int = s"(${mul}|${`do`}|${dont})".r
   ._2
 
 @main def main() =
-  val text = readInput(this).mkString
+  val text = readInput().mkString
 
   println(part1(text))
   println(part2(text))

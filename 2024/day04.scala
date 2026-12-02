@@ -37,7 +37,7 @@ def part2(xss: Seq[Seq[Char]]): Int = xss.rects(Size(3, 3)).count {
 }
 
 @main def main() =
-  val input = readInput(this).getLines.map(_.toVector).toVector
+  val input = readInput().getLines().map(_.toVector).toVector
 
   println(part1(input))
   println(part2(input))

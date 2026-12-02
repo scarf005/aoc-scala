@@ -28,7 +28,7 @@ extension (xss: Iterable[IndexedSeq[Int]])
   }
 
 @main def main() =
-  val (deps, pages) = readInput(this).mkString |> parse
+  val (deps, pages) = readInput().mkString |> parse
   val (wrongs, rights) = pages.partitionBySort(using deps)
   println(rights.sumBy(middle))
   println(wrongs.sumBy(middle))

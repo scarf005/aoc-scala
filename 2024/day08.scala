@@ -32,7 +32,7 @@ object Context:
     Context(size, antennas)
 
 @main def main() =
-  val input = readInput(this).mkString
+  val input = readInput().mkString
   val ctx = Context(input)
 
   println(ctx.part1)

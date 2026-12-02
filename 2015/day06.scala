@@ -104,7 +104,7 @@ def part2(xs: Iterable[Instruction]) =
   import com.sksamuel.scrimage.ImmutableImage
   import com.sksamuel.scrimage.webp.WebpWriter
 
-  val input = readInput(this)
+  val input = readInput()
     .getLines()
     .flatMap(instruction.parseAll)
     .toVector

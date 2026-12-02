@@ -5,19 +5,20 @@
 uses:
 
 - scala3
-- scala-cli
+- scala cli
 
 ## How to
 
 ```sh
 # setup IDE
-$ scala-cli setup-ide .
+$ just ide-setup
 
 # run the code
-$ scala-cli run project.scala . --main-class day${N}.main
+$ just run ${Year} ${Day}
 
 # run tests
-$ scala-cli test .
+$ scala test .
+$ just test ${Year} ${Day}
 ```
 
 ## Images

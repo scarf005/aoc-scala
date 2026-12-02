@@ -2,8 +2,7 @@ package `2015`.day04
 
 import prelude.*
 import java.security.MessageDigest
-import cats.effect.IO
-import cats.effect.unsafe.implicits.global
+import scala.collection.parallel.CollectionConverters.*
 
 def md5(s: String) =
   MessageDigest
@@ -13,19 +12,13 @@ def md5(s: String) =
     .mkString
 
 def solve(n: Int)(input: String) =
-  val cores = Runtime.getRuntime.availableProcessors
   val zeros = "0" * n
 
-  fs2.Stream
-    .iterate(0)(_ + 1)
-    .chunkN(10_000)
-    .parEvalMap(cores) { _.map(x => (x, md5(s"$input$x"))).pipe(IO.pure) }
-    .unchunks
-    .find((x, hashed) => hashed.startsWith(zeros))
-    .compile
-    .onlyOrError
-    .unsafeRunSync()
-    ._1
+  Iterator
+    .from(0)
+    .grouped(10_000)
+    .flatMap(_.par.filter(x => md5(s"$input$x").startsWith(zeros)).seq.headOption)
+    .next()
 
 def part1 = solve(n = 5)
 def part2 = solve(n = 6)

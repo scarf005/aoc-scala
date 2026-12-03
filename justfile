@@ -24,6 +24,17 @@ run *args:
     base="$year/day$(printf '%02d' "$2")"
     exec scala run --auto-setup-ide=false "${watch[@]}" project.scala "$base.scala" prelude --main-class "$year.day$(printf '%02d' "$2").main"
 
+# Run the solution or tests in one file (`just file run 2026/day01.scala`); Zed's run buttons call this
+file recipe path:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    path="{{ path }}"
+    dir=$(dirname "$path")
+    day=$(basename "$path")
+    if [[ $day != day* ]]; then exec scala test --auto-setup-ide=false project.scala "${path/.test.scala/.scala}" "$path" prelude; fi
+    day=${day#day}
+    exec just {{ recipe }} "$dir" "$((10#${day%%.*}))"
+
 # Download Scala stdlib sources (for Metals hover docs) and regenerate the BSP config for all files
 ide-setup:
     coursier fetch --sources org.scala-lang:scala-library:3.10.1 org.scala-lang:scala3-library_3:3.10.1

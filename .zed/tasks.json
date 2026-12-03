@@ -1,0 +1,14 @@
+[
+  {
+    "label": "just file run $ZED_RELATIVE_FILE",
+    "command": "just",
+    "args": ["file", "run", "$ZED_RELATIVE_FILE"],
+    "tags": ["scala-main"]
+  },
+  {
+    "label": "just file test $ZED_RELATIVE_FILE",
+    "command": "just",
+    "args": ["file", "test", "$ZED_RELATIVE_FILE"],
+    "tags": ["scala-test"]
+  }
+]

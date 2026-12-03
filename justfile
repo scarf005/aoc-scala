@@ -1,28 +1,55 @@
-# Run one day's tests (`just test 2026 1`), or every test with no arguments; `--watch` reruns on change
+# Run every day that has its input, same as `just run`
+default: run
+
+# Test everything (`just test`), one year (`just test 2026`) or one day (`just test 2026 1`); `--watch` reruns on change
 test *args:
     #!/usr/bin/env bash
     set -euo pipefail
+    shopt -s nullglob # drop the glob when a year has no shared files
     set -- {{ args }}
     watch=()
     if [ "${1:-}" = "--watch" ] || [ "${1:-}" = "-w" ]; then watch=(--watch); shift; fi
-    if [ $# -eq 0 ]; then
-        exec scala test --auto-setup-ide=false "${watch[@]}" .
+    sources=(.)
+    if [ $# -eq 1 ]; then sources=(project.scala prelude parser "$1"); fi
+    if [ $# -ge 2 ]; then
+        base="$1/day$(printf '%02d' "$2")"
+        sources=(project.scala prelude parser "$base.scala" "$1"/[!d]*.scala)
+        if [ -f "$base.test.scala" ]; then sources+=("$base.test.scala"); fi
     fi
-    base="$1/day$(printf '%02d' "$2")"
-    tests=()
-    if [ -f "$base.test.scala" ]; then tests+=("$base.test.scala"); fi
-    exec scala test --auto-setup-ide=false "${watch[@]}" project.scala "$base.scala" "${tests[@]}" prelude
+    exec scala test --auto-setup-ide=false "${watch[@]}" "${sources[@]}"
 
-# Run one day's solution with its input (`just run 2026 1` reads .cache/2026/1.txt); `--watch` reruns on change
+# Run everything (`just run`), one year (`just run 2026`) or one day (`just run 2026 1`, input .cache/2026/1.txt); `--watch` reruns one day on change
 run *args:
     #!/usr/bin/env bash
     set -euo pipefail
+    shopt -s nullglob # drop the glob when a year has no shared files
     set -- {{ args }}
     watch=()
     if [ "${1:-}" = "--watch" ] || [ "${1:-}" = "-w" ]; then watch=(--watch); shift; fi
-    year=$1
-    base="$year/day$(printf '%02d' "$2")"
-    exec scala run --auto-setup-ide=false "${watch[@]}" project.scala "$base.scala" prelude --main-class "$year.day$(printf '%02d' "$2").main"
+    if [ $# -ge 2 ]; then
+        base="$1/day$(printf '%02d' "$2")"
+        sources=(project.scala prelude parser "$base.scala" "$1"/[!d]*.scala)
+        exec scala run --auto-setup-ide=false "${watch[@]}" "${sources[@]}" --main-class "$1.day$(printf '%02d' "$2").main"
+    fi
+    if [ ${#watch[@]} -gt 0 ]; then echo "--watch needs a year and a day" >&2; exit 2; fi
+    if [ ! -d "${1:-.}" ]; then echo "no such year: $1" >&2; exit 2; fi
+    failed=()
+    for file in ${1:-20*}/day??.scala; do
+        rg -q '^[^/]*def main' "$file" || continue
+        year=${file%%/*}
+        day=${file##*/day}
+        day=$((10#${day%.scala}))
+        # find the input path of a day that opens the file without readInput()
+        input=$(rg -o -m1 '\.cache/[0-9]+/[0-9]+\.txt' "$file" || true)
+        if rg -q 'readInput\(' "$file"; then input=".cache/$year/$day.txt"; fi
+        if [ -n "$input" ] && [ ! -f "$input" ]; then
+            echo "== $year $day: skipped, no $input"
+            continue
+        fi
+        echo "== $year $day"
+        {{ just_executable() }} run "$year" "$day" || failed+=("$year/$day")
+    done
+    if [ ${#failed[@]} -gt 0 ]; then echo "failed: ${failed[*]}" >&2; exit 1; fi
 
 # Run the solution or tests in one file (`just file run 2026/day01.scala`); Zed's run buttons call this
 file recipe path:

@@ -13,11 +13,14 @@ uses:
 # setup IDE
 $ just ide-setup
 
-# run the code
+# run every day that has its input, one year, or one day
+$ just
+$ just run ${Year}
 $ just run ${Year} ${Day}
 
-# run tests
-$ scala test .
+# run all tests, one year, or one day
+$ just test
+$ just test ${Year}
 $ just test ${Year} ${Day}
 ```
 
